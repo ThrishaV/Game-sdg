@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard</title>
+</head>
+<body class="center">
+
+<h1>🏆 Top Leaders</h1>
+
+{% for player in leaderboard %}
+<p>{{ player.name }} - {{ player.score }}</p>
+{% endfor %}
+
+<a href="/">Back</a>
+
+</body>
+</html>

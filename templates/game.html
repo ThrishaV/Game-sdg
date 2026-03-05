@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SDG Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<div class="timer-box">
+    ⏳ Time Left: <span id="timer">15</span>s
+</div>
+
+<h3 class="sdg-tag">🌍 {{ scenario.sdg }}</h3>
+
+<h2>{{ scenario.question }}</h2>
+
+<div class="scores">
+    <p>💰 Economy</p>
+    <div class="progress"><div class="bar" style="width: {{ economy }}%"></div></div>
+
+    <p>🌱 Environment</p>
+    <div class="progress"><div class="bar" style="width: {{ environment }}%"></div></div>
+
+    <p>😊 Happiness</p>
+    <div class="progress"><div class="bar" style="width: {{ happiness }}%"></div></div>
+</div>
+
+{% if feedback %}
+<div class="feedback-box">
+    📘 Learning Insight: {{ feedback }}
+</div>
+{% endif %}
+
+<form method="POST">
+    {% for key, option in scenario.options.items() %}
+        <button name="choice" value="{{ key }}" class="option-btn">
+            {{ option.text }}
+        </button>
+    {% endfor %}
+</form>
+
+</div>
+
+<script>
+let timeLeft = 15;
+const timer = document.getElementById("timer");
+
+const countdown = setInterval(() => {
+    timeLeft--;
+    timer.textContent = timeLeft;
+    if (timeLeft <= 5) timer.style.color = "red";
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        document.forms[0].submit();
+    }
+}, 1000);
+</script>
+
+</body>
+</html>

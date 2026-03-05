@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Final Result</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="center">
+
+<h1>🏆 Final Results</h1>
+
+{% if gameover %}
+<h2 style="color:red;">💀 Game Over! One development pillar collapsed.</h2>
+{% endif %}
+
+<p>Total Score: {{ final_score }}</p>
+
+<h3>🌍 Leadership Reflection</h3>
+
+{% if environment > economy %}
+<p>You prioritized sustainability aligned with global SDGs.</p>
+{% elif economy > environment %}
+<p>You focused on economic growth. Sustainable balance is important.</p>
+{% else %}
+<p>You aimed for balanced development across sectors.</p>
+{% endif %}
+
+<canvas id="scoreChart" width="400" height="200"></canvas>
+
+<br><br>
+<a href="/leaderboard"><button>Leaderboard</button></a>
+<a href="/"><button>Play Again</button></a>
+
+<script>
+const history = {{ history | tojson }};
+const labels = history.map((_, i) => "Round " + (i+1));
+
+new Chart(document.getElementById("scoreChart"), {
+    type: "line",
+    data: {
+        labels: labels,
+        datasets: [
+            { label: "Economy", data: history.map(h => h.economy) },
+            { label: "Environment", data: history.map(h => h.environment) },
+            { label: "Happiness", data: history.map(h => h.happiness) }
+        ]
+    }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+confetti({ particleCount: 200, spread: 100 });
+</script>
+
+</body>
+</html>
